@@ -1,0 +1,30 @@
+﻿
+@model IEnumerable<AutoLAND.Models.CarAd>
+
+
+
+<h2>Oglasi automobila</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naslov</th>
+            <th>Cena</th>
+            <th>Godina</th>
+            <th>Kilometraža</th>
+            <th>Pregledi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ad in Model)
+        {
+            <tr>
+                <td>@ad.Title</td>
+                <td>@ad.Price €</td>
+                <td>@ad.Year</td>
+                <td>@ad.Mileage km</td>
+                <td>@ad.ViewsCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

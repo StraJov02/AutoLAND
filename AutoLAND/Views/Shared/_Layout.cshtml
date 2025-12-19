@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoLAND</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AutoLAND.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm">
+            <div class="container-fluid d-flex align-items-center pt-xxl-4">
+
+                <!-- LOGO + LEVI MENI -->
+                <a class="navbar-brand d-flex align-items-center me-3"
+                   asp-controller="Home" asp-action="Index">
+                    <img src="~/images/autoland-logo.png"
+                         alt="AutoLAND"
+                         style="height:55px;" />
+                </a>
+
+                <ul class="navbar-nav d-flex flex-row">
+                    <li class="nav-item me-3">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            Početna
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="CarAd" asp-action="Create">
+                            Dodaj oglas
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- DESNI MENI -->
+                <ul class="navbar-nav ms-auto d-flex flex-row align-items-center">
+                    <partial name="_LoginPartial" />
+                </ul>
+
+
+            </div>
+        </nav>
+
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - AutoLAND - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,128 @@
+﻿@model AutoLAND.Models.CarAd
+
+<h2>Novi oglas</h2>
+
+
+<form asp-action="Create" asp-controller="CarAd" method="post" enctype="multipart/form-data">
+
+    <div class="mb-2">
+        <label>Naslov</label>
+        <input class="form-control" asp-for="Title" />
+    </div>
+
+    <div class="mb-2">
+        <label>Opis</label>
+        <textarea class="form-control" asp-for="Description"></textarea>
+    </div>
+
+    <div class="mb-2">
+        <label>Cena</label>
+        <input class="form-control" asp-for="Price" />
+    </div>
+
+    <div class="mb-2">
+        <label>Godina</label>
+        <input class="form-control" asp-for="Year" />
+    </div>
+
+    <div class="mb-2">
+        <label>Kilometraža</label>
+        <input class="form-control" asp-for="Mileage" />
+    </div>
+
+    <div class="mb-2">
+        <label>Kubikaža</label>
+        <input class="form-control" asp-for="CubicCapacity" />
+    </div>
+
+    <div class="mb-2">
+        <label>Snaga</label>
+        <input class="form-control" asp-for="Power" />
+    </div>
+
+    <div class="mb-2">
+        <label>Boja</label>
+        <input class="form-control" asp-for="Color" />
+    </div>
+
+    <!-- GORIVO -->
+    <div class="mb-2">
+        <label>Gorivo</label>
+        <select asp-for="FuelTypeId" asp-items="ViewBag.FuelTypes" class="form-select">
+            <option value="">-- Izaberi gorivo --</option>
+        </select>
+    </div>
+
+    <!-- MENJAČ -->
+    <div class="mb-2">
+        <label>Menjač</label>
+        <select asp-for="TransmissionTypeId" asp-items="ViewBag.TransmissionTypes" class="form-select">
+            <option value="">-- Izaberi menjač --</option>
+        </select>
+    </div>
+
+    <!-- KAROSERIJA -->
+    <div class="mb-2">
+        <label>Karoserija</label>
+        <select asp-for="BodyTypeId" asp-items="ViewBag.BodyTypes" class="form-select">
+            <option value="">-- Izaberi karoseriju --</option>
+        </select>
+    </div>
+
+    <!-- MARKA -->
+    <div class="mb-2">
+        <label>Marka</label>
+        <select id="MakeId" class="form-select">
+            <option value="">-- Izaberi marku --</option>
+            @foreach (var m in ViewBag.Makes)
+            {
+                <option value="@m.Value">@m.Text</option>
+            }
+        </select>
+    </div>
+
+    <!-- MODEL -->
+    <div class="mb-2">
+        <label>Model</label>
+        <select asp-for="ModelId" id="ModelId" class="form-select">
+            <option value="">-- Izaberi model --</option>
+        </select>
+    </div>
+
+    <!-- SLIKE -->
+    <div class="mb-3">
+        <label>Slike automobila</label>
+        <input type="file" name="images" multiple class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Sačuvaj</button>
+    
+
+</form>
+
+@section Scripts {
+    <script>
+        document.getElementById("MakeId").addEventListener("change", function () {
+
+            const makeId = this.value;
+            const modelSelect = document.getElementById("ModelId");
+
+            // reset model dropdown
+            modelSelect.innerHTML = '<option value="">-- Izaberi model --</option>';
+
+            if (!makeId) return;
+
+            fetch(`/CarAd/GetModelsByMake?makeId=${makeId}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.forEach(model => {
+                        const option = document.createElement("option");
+                        option.value = model.id;
+                        option.textContent = model.name;
+                        modelSelect.appendChild(option);
+                    });
+                })
+                .catch(error => console.error("Greška:", error));
+        });
+    </script>
+}

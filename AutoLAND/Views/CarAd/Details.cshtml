@@ -1,0 +1,21 @@
+﻿@model AutoLAND.Models.CarAd
+
+<h2>@Model.Title</h2>
+
+<p><b>Cena:</b> @Model.Price</p>
+<p><b>Godina:</b> @Model.Year</p>
+<p><b>Kilometraža:</b> @Model.Mileage</p>
+<p><b>Kubikaža:</b> @Model.CubicCapacity</p>
+<p><b>Snaga:</b> @Model.Power</p>
+<p><b>Boja:</b> @Model.Color</p>
+
+<p><b>Gorivo:</b> @Model.FuelType?.Name</p>
+<p><b>Menjač:</b> @Model.TransmissionType?.Name</p>
+<p><b>Karoserija:</b> @Model.BodyType?.Name</p>
+<p><b>Model:</b> @Model.Model?.Name</p>
+
+<p><b>Opis:</b> @Model.Description</p>
+
+<p><b>Pregledi:</b> @Model.ViewsCount</p>
+
+<a asp-action="Index">Nazad</a>
